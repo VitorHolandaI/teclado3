@@ -1,0 +1,3 @@
+https://learn.adafruit.com/customizing-usb-devices-in-circuitpython/circuitpy-midi-serial
+https://github.com/smittytone/pico-imap/blob/main/imap.py
+https://blog.smittytone.net/2022/02/16/pico-usb-serial-communications-with-circuitpython/
