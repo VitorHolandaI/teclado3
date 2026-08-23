@@ -1,0 +1,12 @@
+[Unit]
+Description=Omarchy notifications on teclado3 LCD
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python %h/tinker_git/teclado3/host/notification_bridge.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
