@@ -26,6 +26,8 @@ kmk.utils._debug_enabled = False
 
 import time
 audio = audiopwmio.PWMAudioOut(board.GP27)
+audio_file = None
+decoder = None
 #decoder = audiomp3.MP3Decoder(open("hora-do-shooow-porra.mp3", "rb"))
 
 
@@ -179,24 +181,27 @@ def keys_pressed2(keyboard):
     notification_display.show_temporary("Layer 2", "Ativada")
 
 
-def play_music(keyboard):
-    decoder = audiomp3.MP3Decoder(open("RB.mp3", "rb"))
+def play_track(filename):
+    global audio_file, decoder
+
+    audio.stop()
+    if audio_file:
+        audio_file.close()
+    audio_file = open(filename, "rb")
+    decoder = audiomp3.MP3Decoder(audio_file)
     audio.play(decoder)
-    while audio.playing:
-        pass
+
+
+def play_music(keyboard):
+    play_track("RB.mp3")
+
 
 def play_music2(keyboard):
-    decoder = audiomp3.MP3Decoder(open("cafe.mp3", "rb"))
-    audio.play(decoder)
-    while audio.playing:
-        pass
+    play_track("cafe.mp3")
 
 
 def play_music3(keyboard):
-    decoder = audiomp3.MP3Decoder(open("hora-do-shooow-porra.mp3", "rb"))
-    audio.play(decoder)
-    while audio.playing:
-        pass
+    play_track("hora-do-shooow-porra.mp3")
 
 
 WOW = KC.MACRO(
